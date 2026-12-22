@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useI18n } from '@/lib/i18n'
 import { EMAIL, LINKEDIN_URL, MAILTO } from '@/lib/site'
 import Reveal from '@/components/ui/Reveal'
@@ -21,10 +22,10 @@ export default function ContactCTA() {
             </a>
           </div>
           <div className="flex flex-wrap md:flex-col gap-3 md:min-w-[220px]">
-            <a href={MAILTO} className="btn-primary">
+            <Link href="/contact/" className="btn-primary">
               <MailIcon />
               {t('contact.btn.touch')}
-            </a>
+            </Link>
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn-frost">
               <LinkedInIcon />
               {t('contact.btn.linkedin')}

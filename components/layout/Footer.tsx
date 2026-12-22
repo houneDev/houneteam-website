@@ -42,6 +42,7 @@ export default function Footer() {
               <Link href="/games/" className={linkCls}>{t('footer.link.games')}</Link>
               <Link href="/about/" className={linkCls}>{t('footer.link.about')}</Link>
               <Link href="/about/#company" className={linkCls}>{t('footer.link.company')}</Link>
+              <Link href="/contact/" className={linkCls}>{t('footer.link.contact')}</Link>
             </Col>
             <Col title={t('footer.col.legal')}>
               <Link href="/privacy/" className={linkCls}>{t('footer.link.privacy')}</Link>

@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useI18n } from '@/lib/i18n'
 import { cn, ease } from '@/lib/utils'
-import { MAILTO } from '@/lib/site'
 
 const LANG_LABELS: Record<string, string> = {
   en: 'EN',
@@ -132,9 +131,9 @@ export default function Header() {
             </AnimatePresence>
           </div>
 
-          <a href={MAILTO} className="hidden md:inline-flex btn-primary !h-9 !px-4 !text-[14px]">
+          <Link href="/contact/" className="hidden md:inline-flex btn-primary !h-9 !px-4 !text-[14px]">
             {t('nav.contact')}
-          </a>
+          </Link>
 
           <button
             onClick={() => setMenuOpen((v) => !v)}
@@ -186,9 +185,9 @@ export default function Header() {
                   </button>
                 ))}
               </div>
-              <a href={MAILTO} className="mt-4 btn-primary">
+              <Link href="/contact/" className="mt-4 btn-primary">
                 {t('nav.contact')}
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}

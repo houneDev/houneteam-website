@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       kicker={t('privacy.kicker')}
       title={t('privacy.title')}
       desc={t('privacy.desc')}
-      effectiveDate="2026-12-22"
+      effectiveDate="2026-12-23"
     >
       <div className="legal-content">
         <section>
@@ -339,8 +339,19 @@ export default function PrivacyPage() {
           <p>We acknowledge requests within 7 days and complete the deletion within 30 days of confirming your identity, unless a longer period is required by law. If we cannot fulfil the request we will tell you why.</p>
         </section>
 
+        <section id="contact-form">
+          <h2>17. This website and its contact form</h2>
+          <p>The website houneteam.com does not use analytics, advertising cookies or tracking. Fonts and images are served from the site itself.</p>
+          <p>If you use the contact form at <a href="/contact/">houneteam.com/contact</a>, we receive your name, the email address you give us for our reply, your company (optional), the topic, your message and the site language you used. We use this only to answer your request and to keep a record of our correspondence.</p>
+          <ul>
+            <li><strong>Web3Forms</strong> (form delivery service) receives the form content and forwards it to <a href="mailto:info@houneteam.com">info@houneteam.com</a>; it keeps submissions for a limited period according to its own policy. <a href="https://web3forms.com/privacy" rel="noopener noreferrer" target="_blank">Web3Forms Privacy Policy</a></li>
+            <li><strong>hCaptcha</strong> (Intuition Machines, Inc.) checks that the form is sent by a person. It processes your IP address, browser and device characteristics and interaction data for that purpose. <a href="https://www.hcaptcha.com/privacy" rel="noopener noreferrer" target="_blank">hCaptcha Privacy Policy</a></li>
+          </ul>
+          <p>Legal basis under GDPR: steps taken at your request and our legitimate interest in answering business enquiries (Art. 6(1)(b) and (f)), and your consent given in the form. Messages are kept as email correspondence under the retention period in §9. You can ask us to delete them at any time (§16).</p>
+        </section>
+
         <section>
-          <h2>17. Contact</h2>
+          <h2>18. Contact</h2>
           <p>HouneTeam<br />Hyogo, Japan<br /><a href="mailto:info@houneteam.com">info@houneteam.com</a></p>
         </section>
       </div>

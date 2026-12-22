@@ -7,6 +7,14 @@ export const MAILTO = `mailto:${EMAIL}`
 export const PLAY_DEV_URL = 'https://play.google.com/store/apps/dev?id=9215006691592135818'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/houneteam/'
 
+// Contact form backend (Web3Forms). This is a PUBLIC key by design: it only lets a browser
+// submit to our form, which always delivers to the inbox set in the Web3Forms dashboard.
+// Spam protection: hCaptcha (enable in app.web3forms.com) + the `botcheck` honeypot.
+// If it ever gets abused, regenerate it in the dashboard and replace it here.
+export const WEB3FORMS_ACCESS_KEY = '571992b1-1423-4bf7-8d85-33605a209f2a'
+// Web3Forms' shared hCaptcha sitekey for free plans (docs.web3forms.com, hCaptcha page)
+export const WEB3FORMS_HCAPTCHA_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2'
+
 export const SOCIAL_LINKS = [
   { id: 'linkedin', label: 'LinkedIn', href: LINKEDIN_URL },
   { id: 'googleplay', label: 'Google Play', href: PLAY_DEV_URL },

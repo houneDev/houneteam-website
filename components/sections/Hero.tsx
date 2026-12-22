@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useI18n } from '@/lib/i18n'
 import { GAMES, GAME_COUNT } from '@/lib/games'
-import { MAILTO } from '@/lib/site'
 import { StoreMarks } from '@/components/ui/StoreLinks'
 
 // Objects from the Lumo games, gathered around the game card. Decorative only.
@@ -50,9 +49,9 @@ export default function Hero() {
             <Link href="/games/" className="btn-primary">
               {t('hero.btn.games')}
             </Link>
-            <a href={MAILTO} className="btn-frost">
+            <Link href="/contact/" className="btn-frost">
               {t('hero.btn.partner')}
-            </a>
+            </Link>
           </div>
 
           <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
