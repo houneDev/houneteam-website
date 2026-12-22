@@ -1,7 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { ease } from '@/lib/utils'
+import { useI18n } from '@/lib/i18n'
+import { EMAIL, MAILTO } from '@/lib/site'
+import Reveal from '@/components/ui/Reveal'
 
 interface LegalLayoutProps {
   kicker: string
@@ -11,102 +12,131 @@ interface LegalLayoutProps {
   children: React.ReactNode
 }
 
-export default function LegalLayout({
-  kicker,
-  title,
-  desc,
-  effectiveDate,
-  children,
-}: LegalLayoutProps) {
-  return (
-    <div className="pt-28 pb-28 max-w-[820px] mx-auto px-6">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: ease.out }}
-        className="mb-12"
-      >
-        <p className="text-[#7cc7ff] text-sm font-semibold tracking-wider uppercase mb-4">{kicker}</p>
-        <h1 className="text-[2rem] md:text-[2.6rem] font-extrabold text-[#eef2ff] leading-tight tracking-tight mb-4">
-          {title}
-        </h1>
-        <p className="text-[#8896b8] text-sm mb-3">{desc}</p>
-        <div className="flex flex-wrap gap-4 text-xs text-[#8896b8] border-t border-[rgba(124,199,255,0.06)] pt-4 mt-4">
-          <span>Effective date: {effectiveDate}</span>
-          <span>
-            Contact:{' '}
-            <a href="mailto:info@houneteam.com" className="text-[#7cc7ff] hover:opacity-75 transition-opacity duration-150">
-              info@houneteam.com
-            </a>
-          </span>
-          <span>Jurisdiction: Japan</span>
-        </div>
-      </motion.div>
+export default function LegalLayout({ kicker, title, desc, effectiveDate, children }: LegalLayoutProps) {
+  const { t } = useI18n()
 
-      {/* Content */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1, ease: ease.out }}
-        className="legal-content"
-      >
-        {children}
-      </motion.div>
+  return (
+    <>
+      <header className="surface-violet">
+        <div className="max-w-[820px] mx-auto px-6 pt-32 pb-12 md:pt-40 md:pb-16">
+          <Reveal>
+            <span className="tag">{kicker}</span>
+            <h1 className="display mt-6 text-[36px] md:text-[52px] text-white">{title}</h1>
+            <p className="mt-4 text-[16px] text-white">{desc}</p>
+          </Reveal>
+        </div>
+      </header>
+
+      <div className="max-w-[820px] mx-auto px-6 pt-10 pb-24 md:pb-32">
+        <dl className="flex flex-wrap gap-x-8 gap-y-2 text-[14px] text-text-2 pb-6 border-b border-hairline">
+          <div className="flex gap-2">
+            <dt>{t('legal.effective')}:</dt>
+            <dd className="text-white tabular">{effectiveDate}</dd>
+          </div>
+          <div className="flex gap-2">
+            <dt>{t('legal.contact')}:</dt>
+            <dd>
+              <a href={MAILTO} className="link">{EMAIL}</a>
+            </dd>
+          </div>
+          <div className="flex gap-2">
+            <dt>{t('legal.jurisdiction')}:</dt>
+            <dd className="text-white">{t('legal.japan')}</dd>
+          </div>
+        </dl>
+
+        <div lang="en" className="legal-content mt-8">
+          {children}
+        </div>
+      </div>
 
       <style jsx global>{`
         .legal-content h2 {
-          color: #eef2ff;
-          font-size: 1.05rem;
+          color: #ffffff;
+          font-size: 20px;
           font-weight: 700;
-          margin-top: 2.4rem;
-          margin-bottom: 0.75rem;
+          line-height: 1.3;
+          margin-top: 40px;
+          margin-bottom: 12px;
         }
         .legal-content h3 {
-          color: #c7d2ee;
-          font-size: 0.9rem;
+          color: #ffffff;
+          font-size: 16px;
           font-weight: 600;
-          margin-top: 1.4rem;
-          margin-bottom: 0.5rem;
+          margin-top: 24px;
+          margin-bottom: 8px;
         }
-        .legal-content p {
-          color: #8896b8;
-          font-size: 0.875rem;
+        .legal-content p,
+        .legal-content ul,
+        .legal-content ol {
+          color: var(--text-2);
+          font-size: 15px;
           line-height: 1.75;
-          margin-bottom: 0.75rem;
+          margin-bottom: 12px;
+        }
+        .legal-content ul,
+        .legal-content ol {
+          padding-left: 20px;
         }
         .legal-content ul {
-          color: #8896b8;
-          font-size: 0.875rem;
-          line-height: 1.75;
-          margin-bottom: 0.75rem;
-          padding-left: 1.25rem;
           list-style-type: disc;
         }
+        .legal-content ol {
+          list-style-type: decimal;
+        }
         .legal-content li {
-          margin-bottom: 0.35rem;
+          margin-bottom: 6px;
         }
         .legal-content strong {
-          color: #c7d2ee;
+          color: #ffffff;
           font-weight: 600;
         }
+        .legal-content code {
+          font-size: 13px;
+          color: #ffffff;
+          background: var(--raised);
+          padding: 1px 6px;
+          border-radius: 4px;
+        }
         .legal-content a {
-          color: #7cc7ff;
+          color: var(--link);
           text-decoration: underline;
-          text-underline-offset: 2px;
+          text-decoration-color: rgba(183, 155, 255, 0.4);
+          text-underline-offset: 3px;
         }
         .legal-content a:hover {
-          opacity: 0.75;
+          text-decoration-color: var(--link);
         }
         .legal-content section {
-          border-top: 1px solid rgba(124, 199, 255, 0.06);
-          padding-top: 1.5rem;
+          border-top: 1px solid var(--hairline);
+          padding-top: 8px;
         }
         .legal-content section:first-child {
           border-top: none;
           padding-top: 0;
         }
+        .legal-content section:first-child h2 {
+          margin-top: 0;
+        }
+        .legal-content table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 14px;
+          color: var(--text-2);
+          margin-bottom: 12px;
+        }
+        .legal-content th,
+        .legal-content td {
+          text-align: left;
+          vertical-align: top;
+          padding: 8px 12px 8px 0;
+          border-bottom: 1px solid var(--hairline);
+        }
+        .legal-content th {
+          color: #ffffff;
+          font-weight: 600;
+        }
       `}</style>
-    </div>
+    </>
   )
 }

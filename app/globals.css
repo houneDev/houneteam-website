@@ -1,12 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* HouneTeam site — built on Brand Design System v2 ("Gradient · Pill · Floating Card").
+   Fonts are self-hosted (SIL OFL, see /fonts/OFL-LICENSES.txt). No third-party font requests. */
+
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-tight-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-tight-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-tight-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-tight-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-tight-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-tight-cyrillic-500-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-tight-cyrillic-600-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-tight-cyrillic-700-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/inter-tight-cyrillic-800-normal.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/outfit-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/outfit-800-normal.woff2') format('woff2'); }
+/* Logo face: Oswald 700, subset to the letters of "houne team" only */
+@font-face { font-family: 'Oswald Logo'; font-style: normal; font-weight: 700; font-display: block; src: url('/fonts/oswald-700-logo.woff2') format('woff2'); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-inout: cubic-bezier(0.77, 0, 0.175, 1);
+    --ink: #0b0818;
+    --night: #15102e;
+    --raised: #1d1740;
+    --violet: #6a2cff;
+    --violet-deep: #3a0e8c;
+    --violet-bright: #8f45ff;
+    --violet-tint: #efe8ff;
+    --lime: #c8ff3d;
+    --text: #ffffff;
+    --text-2: #c3bedb;
+    --text-3: #9a94b8;
+    --link: #b79bff;
+    --hairline: rgba(255, 255, 255, 0.08);
+    --grad-violet: linear-gradient(135deg, #3a0e8c 0%, #6a2cff 60%, #8f45ff 100%);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-ui: 'Inter Tight', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+    --font-display: 'Outfit', 'Inter Tight', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, system-ui, sans-serif;
   }
 
   * {
@@ -16,117 +47,248 @@
   }
 
   html {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-ui);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #060b18;
-    color: #eef2ff;
+    background-color: var(--ink);
+    color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(124, 199, 255, 0.2);
-    color: #eef2ff;
+    background: rgba(143, 69, 255, 0.45);
+    color: #ffffff;
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
-  ::-webkit-scrollbar-track {
-    background: #060b18;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(124, 199, 255, 0.2);
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(124, 199, 255, 0.4);
+  [id] {
+    scroll-margin-top: 88px;
   }
 }
 
 @layer components {
-  .gradient-text {
-    background: linear-gradient(135deg, #7cc7ff, #a78bfa);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .card-base {
-    background: rgba(15, 26, 46, 0.85);
-    border: 1px solid rgba(124, 199, 255, 0.08);
-    border-radius: 20px;
-    backdrop-filter: blur(12px);
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #7cc7ff, #a78bfa);
-    color: #05111f;
+  /* Text logo: "houne team", Oswald 700, lowercase. Live text, never an image. */
+  .logo {
+    font-family: 'Oswald Logo', 'Oswald', 'Arial Narrow', sans-serif;
     font-weight: 700;
-    font-size: 0.9rem;
-    border-radius: 999px;
-    border: none;
-    cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.1s ease;
-    text-decoration: none;
+    text-transform: lowercase;
+    letter-spacing: 0.005em;
+    line-height: 1;
     white-space: nowrap;
   }
 
-  .btn-primary:hover {
-    opacity: 0.88;
+  /* Display type: Outfit 800, upper case (brand headline style) */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+  :lang(ja) .display {
+    text-transform: none;
+    line-height: 1.25;
+    letter-spacing: 0;
+    word-break: auto-phrase;
+  }
+  :lang(ja) .hero-title {
+    font-size: clamp(34px, 4.2vw, 54px);
+  }
+  :lang(ja) p,
+  :lang(ja) h2,
+  :lang(ja) h3 {
+    word-break: auto-phrase;
   }
 
-  .btn-primary:active {
-    transform: scale(0.97);
+  /* White highlight pill on one phrase of a headline */
+  .pill-highlight {
+    display: inline;
+    background: #ffffff;
+    color: var(--violet);
+    border-radius: 999px;
+    padding: 0.04em 0.42em 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
-  .btn-outline {
+  /* Outline tag pill, used for small section labels */
+  .tag {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 24px;
-    background: transparent;
-    color: #eef2ff;
-    font-weight: 600;
-    font-size: 0.9rem;
+    height: 28px;
+    padding: 0 12px;
     border-radius: 999px;
-    border: 1px solid rgba(124, 199, 255, 0.2);
-    cursor: pointer;
-    transition: border-color 0.2s ease, background 0.2s ease, transform 0.1s ease;
-    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
-
-  .btn-outline:hover {
-    border-color: rgba(124, 199, 255, 0.45);
-    background: rgba(124, 199, 255, 0.06);
+  :lang(ja) .tag {
+    letter-spacing: 0.02em;
   }
 
-  .btn-outline:active {
+  .surface-violet {
+    background: var(--grad-violet);
+  }
+
+  /* Dark card for content on the ink page */
+  .card-base {
+    background: var(--night);
+    border: 1px solid var(--hairline);
+    border-radius: 24px;
+  }
+
+  /* White floating card (brand §4.8) */
+  .card-white {
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 28px;
+    box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.6), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+  }
+  /* On the violet gradient the shadow takes the brand's violet tone */
+  .surface-violet .card-white {
+    box-shadow: 0 48px 96px -24px rgba(26, 6, 74, 0.55), 0 16px 32px -12px rgba(26, 6, 74, 0.35);
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-frost,
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+  }
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-frost:active,
+  .btn-ink:active {
     transform: scale(0.97);
+  }
+
+  /* White pill with ink text: primary action on dark and on violet */
+  .btn-primary {
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--violet-tint);
+  }
+
+  /* Hairline pill on the ink page */
+  .btn-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Frosted pill on the violet gradient */
+  .btn-frost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+  .btn-frost:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Ink pill: store buttons inside white cards */
+  .btn-ink {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .btn-ink:hover {
+    background: var(--violet);
+  }
+
+  .link {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: rgba(183, 155, 255, 0.4);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms var(--ease);
+  }
+  .link:hover {
+    text-decoration-color: var(--link);
   }
 }
 
 @layer utilities {
+  /* The single entrance on the site: hero rises once. Pure CSS, so it runs without JS. */
+  .enter {
+    animation: enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .enter-2 {
+    animation-delay: 80ms;
+  }
+  /* Lumo objects around the hero card: slow 6px float, still for reduced motion */
+  .floater {
+    animation: float 5s ease-in-out infinite;
+    filter: drop-shadow(0 10px 14px rgba(26, 6, 74, 0.35));
+  }
+  .floater-slow {
+    animation-duration: 6.2s;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* Transform only: content is never hidden, even if animations are paused */
+  @keyframes enter {
+    from {
+      transform: translateY(10px);
+    }
+    to {
+      transform: none;
+    }
+  }
+
   .no-drag {
     user-select: none;
     -webkit-user-drag: none;
   }
-
   .text-balance {
     text-wrap: balance;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 

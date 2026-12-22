@@ -11,14 +11,14 @@ export default function PrivacyPage() {
       kicker={t('privacy.kicker')}
       title={t('privacy.title')}
       desc={t('privacy.desc')}
-      effectiveDate="2026-06-17"
+      effectiveDate="2026-12-22"
     >
       <div className="legal-content">
         <section>
           <h2>1. Summary</h2>
-          <p>HouneTeam makes casual mobile games published on Google Play and the Apple App Store. To operate our games and improve them, we integrate third-party SDKs for analytics, crash reporting, advertising mediation, install attribution, push notifications, and cloud saves.</p>
-          <p>This Privacy Policy lists every category of data we or our integrated providers collect, what each provider does with it, how long we retain it, what choices you have, and who to contact. It applies to all current and future HouneTeam games unless a specific game&apos;s store listing or in-app notice states otherwise. Some sections describe SDKs or event types that may not apply to every game &mdash; each title integrates only a subset of what is listed below, and the store listing and in-game privacy screen of a given game reflect what its current build actually uses.</p>
-          <p><strong>HouneTeam</strong> is the data controller for the data collected through our games. Contact: <a href="mailto:info@houneteam.com">info@houneteam.com</a>. Jurisdiction: Japan.</p>
+          <p>HouneTeam makes casual mobile games published on Google Play and the Apple App Store: <strong>Lumo Idle Park</strong>, <strong>Lumo Snow Rush</strong>, <strong>Jellyjam</strong>, <strong>Sortery</strong> and <strong>Arrow Nights</strong>. To operate our games and improve them, we integrate third-party SDKs for analytics, crash reporting, advertising mediation, install attribution, consent management, notifications, and cloud saves.</p>
+          <p>This Privacy Policy lists every category of data we or our integrated providers collect, what each provider does with it, how long we retain it, what choices you have, and who to contact. It applies to all current and future HouneTeam games unless a specific game&apos;s store listing or in-app notice states otherwise. Each title integrates only a subset of the SDKs listed below; the table in §5.0 shows which game uses which provider.</p>
+          <p><strong>HouneTeam</strong> (trade name Houne Team, a sole proprietorship operated by Daniil Tulin, Hyogo, Japan) is the data controller for the data collected through our games. Contact: <a href="mailto:info@houneteam.com">info@houneteam.com</a>. Jurisdiction: Japan.</p>
         </section>
 
         <section>
@@ -49,12 +49,14 @@ export default function PrivacyPage() {
           <ul>
             <li>Device model, operating system version, app version, language, approximate country or region, and time zone.</li>
             <li>Install source / install referrer where available.</li>
-            <li>Pseudonymous identifiers used by analytics, attribution, and advertising SDKs (see §5 for the per-SDK list).</li>
+            <li>Pseudonymous identifiers used by analytics, attribution, and advertising SDKs (see §5 for the per-SDK list), including the Google App Set ID on Android where an SDK requests it.</li>
+            <li>In Lumo Idle Park, a persistent device identifier (a random UUID kept in the iOS Keychain, or the Android ID on Android) and the device model and OS version, stored with your player profile so that progress, gifts and fair-play checks stay attached to the same device.</li>
             <li>Advertising identifiers: Apple IDFA on iOS (only when you have granted App Tracking Transparency permission) and Google Advertising ID (GAID) on Android (unless you have opted out at the OS level).</li>
             <li>Ad interaction data: ad requests, impressions, clicks, video completion, reward grants, and fraud-prevention signals.</li>
             <li>IP address, used in transit by service providers and converted to approximate geolocation at the city or country level.</li>
             <li>Crash and error reports collected by Firebase Crashlytics, including stack traces, exception types, device state at the time of the crash, app version, OS version, device model, and a Crashlytics installation UUID.</li>
-            <li>Push notification tokens (APNs token on iOS, FCM token on Android) used to deliver push notifications via Firebase Cloud Messaging.</li>
+            <li>Push notification tokens (APNs token on iOS, FCM token on Android) used to deliver push notifications via Firebase Cloud Messaging (Lumo Idle Park). Other games schedule reminders locally on the device and send no token to us.</li>
+            <li>App events collected by the Meta (Facebook) SDK, such as app install and app launch, together with the advertising identifier where the platform allows it (see §5.6).</li>
             <li>A Firebase Installations ID used to identify the installation for analytics and remote config.</li>
             <li>A device-attestation result from Firebase App Check used to prevent backend abuse (no personal data is sent; only an attestation token derived from Play Integrity on Android or DeviceCheck / App Attest on iOS).</li>
           </ul>
@@ -87,7 +89,7 @@ export default function PrivacyPage() {
           <h2>4. How we share information</h2>
           <p>We share data with the following categories of recipients:</p>
           <ul>
-            <li><strong>Service providers / processors</strong> &mdash; Firebase (Google), AppsFlyer, Unity LevelPlay (IronSource), and the ad networks listed in §5, acting on our instructions.</li>
+            <li><strong>Service providers / processors</strong> &mdash; Firebase (Google), AppsFlyer, Unity LevelPlay (ironSource) and the ad networks listed in §5.3, Meta Platforms, and, in titles distributed with Voodoo&apos;s publishing SDK, Voodoo, Adjust and GameAnalytics (§5.7).</li>
             <li><strong>Platform providers</strong> &mdash; Google (Play Store, Play Games Services, Play Billing) and Apple (App Store, Game Center, App Store payments) for distribution, sign-in, and purchase processing.</li>
             <li><strong>Authorities</strong> when disclosure is required by law, regulation, or legal process, or to protect rights, security, or service integrity.</li>
           </ul>
@@ -97,6 +99,36 @@ export default function PrivacyPage() {
         <section>
           <h2>5. Third-party services and SDKs</h2>
           <p>The following SDKs are integrated into our games. We list each provider, what data is processed, and a link to that provider&apos;s own privacy policy.</p>
+
+          <h3>5.0 Which game uses which provider</h3>
+          <div style={{ overflowX: 'auto' }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>Lumo Idle Park</th>
+                  <th>Lumo Snow Rush</th>
+                  <th>Jellyjam</th>
+                  <th>Sortery</th>
+                  <th>Arrow Nights</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Firebase Analytics</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Firebase Crashlytics, Remote Config</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes</td><td>&mdash;</td></tr>
+                <tr><td>Firebase App Check</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Firebase Firestore, Authentication, Cloud Messaging</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>AppsFlyer</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes*</td><td>Yes</td></tr>
+                <tr><td>Unity LevelPlay and mediated ad networks</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes*</td><td>Yes</td></tr>
+                <tr><td>Meta (Facebook) SDK</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Voodoo SDK, Adjust, GameAnalytics</td><td>&mdash;*</td><td>&mdash;*</td><td>Yes</td><td>Yes*</td><td>&mdash;*</td></tr>
+                <tr><td>Google User Messaging Platform (consent)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Yes</td></tr>
+                <tr><td>Google Play Games / Apple Game Center</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>In-app purchases (Google Play / App Store)</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>* Some builds of a game may be distributed with Voodoo&apos;s publishing SDK (§5.7). In those builds the Voodoo SDK, Adjust and GameAnalytics are active and AppsFlyer and in-game ads are switched off. The Voodoo SDK is packaged in every title but only starts in those builds.</p>
 
           <h3>5.1 Firebase (Google LLC / Google Ireland Limited)</h3>
           <ul>
@@ -123,15 +155,17 @@ export default function PrivacyPage() {
           <p>Links: <a href="https://www.appsflyer.com/legal/privacy-policy/" rel="noopener noreferrer" target="_blank">AppsFlyer Privacy Policy</a> · <a href="https://www.appsflyer.com/legal/services-privacy-policy/" rel="noopener noreferrer" target="_blank">AppsFlyer Services Privacy Policy</a> · <a href="https://www.appsflyer.com/legal/opt-out/" rel="noopener noreferrer" target="_blank">AppsFlyer Opt-Out</a></p>
 
           <h3>5.3 Unity LevelPlay / IronSource (ironSource Ltd., a Unity company)</h3>
-          <p>We use Unity LevelPlay (formerly IronSource Mediation) to orchestrate ad delivery across multiple ad networks. The mediation SDK and the integrated ad networks process advertising identifiers and ad interaction data.</p>
-          <p>Mediated ad networks currently include:</p>
+          <p>We use Unity LevelPlay (formerly ironSource Mediation) to orchestrate ad delivery across multiple ad networks. The mediation SDK and the integrated ad networks process advertising identifiers and ad interaction data. Jellyjam shows no ads.</p>
+          <p>Mediated ad networks currently include (not every network is used in every game):</p>
           <ul>
-            <li><strong>IronSource</strong> (Unity company) &mdash; direct ad serving.</li>
-            <li><strong>Unity Ads</strong> &mdash; bidder.</li>
-            <li><strong>Google AdMob</strong> &mdash; bidder.</li>
+            <li><strong>ironSource</strong> (Unity company) &mdash; direct ad serving.</li>
+            <li><strong>Unity Ads</strong> (Unity Technologies).</li>
+            <li><strong>Google AdMob</strong> (Google LLC).</li>
+            <li><strong>Meta Audience Network</strong> (Meta Platforms Ireland Limited / Meta Platforms, Inc.).</li>
+            <li><strong>Liftoff Monetize (Vungle)</strong> (Liftoff Mobile, Inc.).</li>
           </ul>
           <p>Data processed by LevelPlay and the mediated networks: IDFA / GAID, ad opportunity context, bid responses, impressions, clicks, video completion, rewarded grants, IP address (in transit), device model, OS version, app version, and approximate geolocation.</p>
-          <p>Links: <a href="https://unity.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">Unity Privacy Policy</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener noreferrer" target="_blank">Unity Game Player and App User Privacy Policy</a> · <a href="https://developers.is.com/ironsource-mobile/air/ironsource-ccpa-compliance/" rel="noopener noreferrer" target="_blank">IronSource US State Privacy</a> · <a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer" target="_blank">AdMob Policies and Restrictions</a></p>
+          <p>Links: <a href="https://unity.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">Unity Privacy Policy</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener noreferrer" target="_blank">Unity Game Player and App User Privacy Policy</a> · <a href="https://developers.is.com/ironsource-mobile/air/ironsource-ccpa-compliance/" rel="noopener noreferrer" target="_blank">IronSource US State Privacy</a> · <a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer" target="_blank">AdMob Policies and Restrictions</a> · <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">Meta Privacy Policy</a> · <a href="https://liftoff.ai/privacy-policy/" rel="noopener noreferrer" target="_blank">Liftoff Privacy Policy</a></p>
 
           <h3>5.4 Google Play Games / Apple Game Center</h3>
           <ul>
@@ -142,6 +176,29 @@ export default function PrivacyPage() {
 
           <h3>5.5 In-app purchases</h3>
           <p>Purchases are processed by <strong>Google Play Billing</strong> on Android and by the <strong>Apple App Store</strong> on iOS. We receive a transaction ID and the receipt necessary to verify entitlement, but we do not receive your card number, bank details, or full billing address.</p>
+
+          <h3>5.6 Meta (Facebook) SDK (Meta Platforms Ireland Limited / Meta Platforms, Inc.)</h3>
+          <p>Our games include the Meta SDK for app-install measurement and app events. It may send app events (for example install and app launch), the app version, device and OS information, and the advertising identifier (Google Advertising ID on Android; Apple IDFA on iOS only if you allowed tracking) to Meta. Meta uses this data as described in its own policies. We do not use Facebook Login in our games.</p>
+          <p>Links: <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">Meta Privacy Policy</a> · <a href="https://www.facebook.com/legal/terms/businesstools" rel="noopener noreferrer" target="_blank">Meta Business Tools Terms</a></p>
+
+          <h3>5.7 Voodoo publishing SDK, Adjust and GameAnalytics</h3>
+          <p>Jellyjam, and builds of other titles distributed with the publisher Voodoo (Voodoo SAS, France), include Voodoo&apos;s publishing SDK. In those builds:</p>
+          <ul>
+            <li><strong>Voodoo Analytics</strong> receives gameplay and session events, device information and pseudonymous identifiers, and Voodoo shows its own privacy consent screen where required.</li>
+            <li><strong>Adjust</strong> (Adjust GmbH, Germany) performs install attribution and fraud prevention using the advertising identifier, IP address in transit, and device information.</li>
+            <li><strong>GameAnalytics</strong> (GameAnalytics ApS) receives gameplay events, session data and device information for analytics.</li>
+          </ul>
+          <p>Links: <a href="https://voodoo.io/privacy" rel="noopener noreferrer" target="_blank">Voodoo Privacy Policy</a> · <a href="https://www.adjust.com/terms/privacy-policy/" rel="noopener noreferrer" target="_blank">Adjust Privacy Policy</a> · <a href="https://www.gameanalytics.com/trust/privacy-notice" rel="noopener noreferrer" target="_blank">GameAnalytics Privacy Policy</a></p>
+
+          <h3>5.8 Consent management</h3>
+          <p>Arrow Nights uses the <strong>Google User Messaging Platform</strong> (Google LLC) to ask for advertising consent where required; Google processes your consent choice and device information to store it. Sortery uses its own in-game consent dialog, and builds with the Voodoo SDK use Voodoo&apos;s consent screen (§5.7). Link: <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a></p>
+
+          <h3>5.9 Other platform services</h3>
+          <ul>
+            <li><strong>Google Play Install Referrer</strong> &mdash; tells attribution SDKs which store page or campaign an install came from.</li>
+            <li><strong>Google Play Integrity and In-App Review</strong> (Lumo Idle Park) &mdash; device-integrity checks and the system rating prompt.</li>
+            <li><strong>Local notifications</strong> &mdash; reminders scheduled on your device by the game itself; no data leaves the device for these.</li>
+          </ul>
         </section>
 
         <section>
@@ -154,20 +211,20 @@ export default function PrivacyPage() {
           <p>On Android, our ad partners may use your Google Advertising ID for personalized advertising and measurement. You can reset or delete the advertising ID and opt out of personalized advertising in <em>Settings → Google → Ads</em> (or <em>Settings → Privacy → Ads</em>, depending on the device). On devices that support Android Privacy Sandbox, the platform may further constrain or replace ID-based targeting.</p>
 
           <h3>6.3 Consent for personalized advertising (EEA / UK)</h3>
-          <p>If you are in the EEA, the UK, Switzerland, or another region where consent is required, our games display an <strong>in-app consent prompt</strong> before any personalized advertising or non-essential analytics SDK runs. The prompt lets you accept personalized ads or choose <strong>limited (non-personalized) ads</strong>. Non-personalized ads are the default if you decline or dismiss the prompt &mdash; gameplay is never blocked by your choice.</p>
-          <p>You can reopen the consent options at any time from the in-game <em>Settings → Privacy</em> screen. Changing your choice takes effect on the next ad request.</p>
+          <p>If you are in the EEA, the UK, Switzerland, or another region where consent is required, games that use a consent prompt (see §5.8) ask for your choice before personalized advertising. The prompt lets you accept personalized ads or choose <strong>limited (non-personalized) ads</strong>. Non-personalized ads are the default if you decline or dismiss the prompt &mdash; gameplay is never blocked by your choice.</p>
+          <p>Where a game offers it, you can reopen the consent options from the in-game settings screen; changing your choice takes effect on the next ad request. You can also opt out of personalized ads at the device level at any time (§6.1, §6.2), or contact us to exercise your rights (§11).</p>
 
           <h3>6.4 Personalized vs non-personalized ads, and legal basis</h3>
           <ul>
             <li><strong>Personalized ads</strong> use advertising identifiers (Apple IDFA or Google Advertising ID) and inferred audience signals so partners can serve ads relevant to you. We show personalized ads only after your explicit consent (or, on iOS, after you allow App Tracking Transparency for the app).</li>
             <li><strong>Non-personalized ads</strong> use only contextual signals such as coarse country, the game category, and the ad slot. No advertising identifier is shared with ad networks for targeting. This is the default outside consent regions and after a decline.</li>
           </ul>
-          <p>Legal basis for personalized advertising under GDPR is your <em>consent</em> (Art. 6(1)(a)). You can withdraw consent at any time via <em>Settings → Privacy</em>, which reopens the consent options. Withdrawal does not affect the lawfulness of processing carried out before withdrawal.</p>
+          <p>Legal basis for personalized advertising under GDPR is your <em>consent</em> (Art. 6(1)(a)). You can withdraw consent at any time through the in-game settings where available, through the device controls in §6.1 and §6.2, or by contacting us. Withdrawal does not affect the lawfulness of processing carried out before withdrawal.</p>
         </section>
 
         <section>
           <h2>7. Push notifications</h2>
-          <p>If you allow notifications, our games use Firebase Cloud Messaging (FCM) to deliver them. FCM stores your APNs token (iOS) or FCM token (Android) so it can route messages to your device. You can disable notifications at any time in the system settings:</p>
+          <p>If you allow notifications, Lumo Idle Park uses Firebase Cloud Messaging (FCM) to deliver them; FCM stores your APNs token (iOS) or FCM token (Android) so it can route messages to your device. Our other games only schedule local reminders on the device. You can disable notifications at any time in the system settings:</p>
           <ul>
             <li>iOS: <em>Settings → Notifications → [game name]</em></li>
             <li>Android: <em>Settings → Apps → [game name] → Notifications</em></li>
@@ -176,7 +233,7 @@ export default function PrivacyPage() {
 
         <section>
           <h2>8. Cloud saves</h2>
-          <p>Cloud saves are <strong>optional</strong>. If you do not sign in, your progress remains only on your device.</p>
+          <p>Cloud saves are <strong>optional</strong> and currently offered in Lumo Idle Park. If you do not sign in, your progress remains only on your device.</p>
           <ul>
             <li><strong>Android:</strong> after you sign into Google Play Games Services, save data is written to Firebase Firestore under a Firebase Authentication user ID linked to your Play Games account. Saved data includes progression, currencies, in-game state, and timestamps.</li>
             <li><strong>iOS:</strong> after you sign into Apple Game Center, save data is written to Firebase Firestore under a Firebase Authentication user ID linked to your Game Center player ID. Saved data is the same as on Android.</li>
@@ -193,7 +250,8 @@ export default function PrivacyPage() {
             <li><strong>Firebase Crashlytics</strong> &mdash; crash records retained for up to 90 days.</li>
             <li><strong>FCM push tokens</strong> &mdash; kept until the token is revoked, the app is uninstalled, or the token rotates.</li>
             <li><strong>AppsFlyer attribution data</strong> &mdash; retained according to AppsFlyer&apos;s standard retention (typically up to 24 months for raw data; longer for aggregated reports). See the AppsFlyer policy linked in §5.2.</li>
-            <li><strong>Ad-network logs (LevelPlay, IronSource, Unity Ads, AdMob)</strong> &mdash; retained according to each network&apos;s own policy linked in §5.3.</li>
+            <li><strong>Ad-network logs (LevelPlay, ironSource, Unity Ads, AdMob, Meta Audience Network, Liftoff)</strong> &mdash; retained according to each network&apos;s own policy linked in §5.3.</li>
+            <li><strong>Meta, Voodoo, Adjust and GameAnalytics data</strong> &mdash; retained according to each provider&apos;s own policy linked in §5.6 and §5.7.</li>
             <li><strong>Email correspondence</strong> &mdash; retained for up to 24 months after the last reply, unless a longer period is required for legal or accounting reasons.</li>
             <li><strong>Purchase receipts</strong> &mdash; retained as long as required by tax and consumer-protection law (typically 7 years in Japan).</li>
           </ul>
@@ -201,7 +259,7 @@ export default function PrivacyPage() {
 
         <section>
           <h2>10. International transfers and processing locations</h2>
-          <p>HouneTeam is based in Japan. Our service providers process data in multiple regions, including the United States, the European Union, Ireland, Israel (AppsFlyer, IronSource), and other jurisdictions. Where data leaves the EEA, UK, or Switzerland, transfers rely on the European Commission&apos;s <strong>Standard Contractual Clauses</strong> (SCCs), the UK&apos;s International Data Transfer Addendum, or another lawful transfer mechanism offered by the relevant provider. Each provider&apos;s privacy policy describes its specific safeguards (see §5).</p>
+          <p>HouneTeam is based in Japan. Our service providers process data in multiple regions, including the United States, the European Union (including Ireland, France, Germany and Denmark), Israel (AppsFlyer, ironSource), and other jurisdictions. Where data leaves the EEA, UK, or Switzerland, transfers rely on the European Commission&apos;s <strong>Standard Contractual Clauses</strong> (SCCs), the UK&apos;s International Data Transfer Addendum, or another lawful transfer mechanism offered by the relevant provider. Each provider&apos;s privacy policy describes its specific safeguards (see §5).</p>
         </section>
 
         <section>
@@ -223,7 +281,7 @@ export default function PrivacyPage() {
           <p>If you are a California resident, you have rights under the California Consumer Privacy Act, as amended by the California Privacy Rights Act. Comparable rights exist for residents of Virginia, Colorado, Connecticut, Utah, Texas, Oregon, and other US states with comprehensive privacy laws.</p>
           <p><strong>Categories of personal information we may collect, by Cal. Civ. Code §1798.140(v):</strong></p>
           <ul>
-            <li><strong>Identifiers</strong> &mdash; IDFA, GAID, Firebase Installations ID, IP address, Play Games / Game Center player ID, Firebase Auth user ID, email address (if you contact us).</li>
+            <li><strong>Identifiers</strong> &mdash; IDFA, GAID, App Set ID, Firebase Installations ID, a persistent device identifier (Lumo Idle Park), IP address, Play Games / Game Center player ID, Firebase Auth user ID, email address (if you contact us).</li>
             <li><strong>Commercial information</strong> &mdash; in-app purchase records (product, timestamp, transaction ID).</li>
             <li><strong>Internet or other electronic network activity</strong> &mdash; gameplay events, ad interactions, in-app interactions.</li>
             <li><strong>Geolocation</strong> &mdash; approximate (city / country level) derived from IP address. We do not collect precise geolocation.</li>
@@ -273,7 +331,7 @@ export default function PrivacyPage() {
           <h3>16.3 What we cannot delete on your behalf</h3>
           <ul>
             <li><strong>Local data on your device</strong> &mdash; uninstall the game to remove it.</li>
-            <li><strong>Logs held by third-party processors</strong> (Firebase Analytics, Crashlytics, AppsFlyer, Unity LevelPlay and the mediated ad networks). To exercise rights against those providers directly, use the links in §5.</li>
+            <li><strong>Logs held by third-party providers</strong> (Firebase Analytics, Crashlytics, AppsFlyer, Unity LevelPlay and the mediated ad networks, Meta, Voodoo, Adjust, GameAnalytics). We forward deletion requests to providers that act on our behalf where they support it; to exercise rights against those providers directly, use the links in §5.</li>
             <li><strong>Purchase records</strong> retained by Google Play or the Apple App Store, and tax / accounting records we are legally required to keep (see §9).</li>
           </ul>
 
@@ -283,7 +341,7 @@ export default function PrivacyPage() {
 
         <section>
           <h2>17. Contact</h2>
-          <p>HouneTeam<br />Japan<br /><a href="mailto:info@houneteam.com">info@houneteam.com</a></p>
+          <p>HouneTeam<br />Hyogo, Japan<br /><a href="mailto:info@houneteam.com">info@houneteam.com</a></p>
         </section>
       </div>
     </LegalLayout>

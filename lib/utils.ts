@@ -5,8 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// Emil easing curves
+// One easing curve for all motion
 export const ease = {
-  out: [0.23, 1, 0.32, 1] as const,
-  inOut: [0.77, 0, 0.175, 1] as const,
+  out: [0.22, 1, 0.36, 1] as const,
 }

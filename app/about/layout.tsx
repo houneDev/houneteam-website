@@ -3,21 +3,21 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'About | HouneTeam',
   description:
-    'HouneTeam is a one-person indie game studio based in Japan, building mobile games with a focus on quality and long-term engagement.',
+    'HouneTeam is a small mobile game studio based in Japan. Company profile, history and contact.',
   alternates: {
     canonical: 'https://houneteam.com/about/',
   },
   openGraph: {
     title: 'About | HouneTeam',
     description:
-      'One-person indie studio based in Japan. Building mobile games with quality and long-term engagement in mind.',
+      'Small mobile game studio based in Japan. Company profile, history and contact.',
     url: 'https://houneteam.com/about/',
     type: 'website',
   },
   twitter: {
     card: 'summary',
     title: 'About | HouneTeam',
-    description: 'One-person indie studio based in Japan. Building mobile games.',
+    description: 'Small mobile game studio based in Japan.',
   },
 }
 

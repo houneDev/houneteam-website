@@ -1,5 +1,6 @@
 import type { Config } from 'tailwindcss'
 
+// Colours follow Brand Design System v2 (violet-led). See app/globals.css for the CSS variables.
 const config: Config = {
   content: [
     './app/**/*.{ts,tsx}',
@@ -8,45 +9,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: '#060b18',
-        surface: '#0c1526',
-        card: '#0f1a2e',
-        text: '#eef2ff',
-        muted: '#8896b8',
-        accent: '#7cc7ff',
-        purple: '#a78bfa',
-        green: '#4ade80',
-        gold: '#fbbf24',
-        border: 'rgba(124,199,255,0.08)',
+        ink: '#0b0818',
+        night: '#15102e',
+        raised: '#1d1740',
+        violet: {
+          DEFAULT: '#6a2cff',
+          deep: '#3a0e8c',
+          bright: '#8f45ff',
+          tint: '#efe8ff',
+        },
+        lime: '#c8ff3d',
+        text: {
+          DEFAULT: '#ffffff',
+          2: '#c3bedb',
+          3: '#9a94b8',
+        },
+        link: '#b79bff',
+        card: {
+          ink: '#0b0818',
+          muted: '#5e5a78',
+          line: '#eceaf3',
+          tint: '#f4f2fa',
+        },
+        hairline: 'rgba(255,255,255,0.08)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
-      borderRadius: {
-        '4xl': '2rem',
+        sans: ['Inter Tight', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'Inter Tight', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', 'system-ui', 'sans-serif'],
       },
       transitionTimingFunction: {
-        'emil-out': 'cubic-bezier(0.23, 1, 0.32, 1)',
-        'emil-inout': 'cubic-bezier(0.77, 0, 0.175, 1)',
-      },
-      keyframes: {
-        'float-a': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        'float-b': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-7px)' },
-        },
-        'sway': {
-          '0%, 100%': { transform: 'rotate(-0.8deg)', transformOrigin: 'bottom center' },
-          '50%': { transform: 'rotate(0.8deg)', transformOrigin: 'bottom center' },
-        },
-      },
-      animation: {
-        'float-a': 'float-a 3.6s ease-in-out infinite',
-        'float-b': 'float-b 4.2s ease-in-out infinite',
-        'sway': 'sway 5s ease-in-out infinite',
+        brand: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

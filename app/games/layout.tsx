@@ -3,21 +3,21 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Games | HouneTeam',
   description:
-    'Explore games made by HouneTeam. Lumo Idle Park — an idle game on iOS and Android. Lumo Snow Rush — an arcade snowboard runner on iOS.',
+    'Games by HouneTeam: Lumo Idle Park and Lumo Snow Rush on iOS and Android; Jellyjam, Sortery and Arrow Nights on Android.',
   alternates: {
     canonical: 'https://houneteam.com/games/',
   },
   openGraph: {
     title: 'Games | HouneTeam',
     description:
-      'Explore games made by HouneTeam. Lumo Idle Park on iOS and Android, Lumo Snow Rush on iOS.',
+      'Puzzle, arcade and idle games by HouneTeam for iOS and Android.',
     url: 'https://houneteam.com/games/',
     type: 'website',
   },
   twitter: {
     card: 'summary',
     title: 'Games | HouneTeam',
-    description: 'Lumo Idle Park and Lumo Snow Rush by HouneTeam.',
+    description: 'Puzzle, arcade and idle games by HouneTeam.',
   },
 }
 

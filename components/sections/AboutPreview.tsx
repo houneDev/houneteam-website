@@ -1,133 +1,45 @@
 'use client'
 
 import Link from 'next/link'
-import { motion, useReducedMotion, useInView } from 'framer-motion'
-import { useRef } from 'react'
 import { useI18n } from '@/lib/i18n'
-import { ease } from '@/lib/utils'
+import Reveal from '@/components/ui/Reveal'
+import { ArrowRightIcon } from '@/components/ui/icons'
 
-const values = [
-  {
-    titleKey: 'about.v1.title' as const,
-    descKey: 'about.v1.desc' as const,
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7cc7ff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-        <line x1="12" y1="18" x2="12.01" y2="18" />
-      </svg>
-    ),
-  },
-  {
-    titleKey: 'about.v2.title' as const,
-    descKey: 'about.v2.desc' as const,
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-      </svg>
-    ),
-    accent: 'purple' as const,
-  },
-  {
-    titleKey: 'about.v3.title' as const,
-    descKey: 'about.v3.desc' as const,
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="20 6 9 17 4 12" />
-      </svg>
-    ),
-    accent: 'green' as const,
-  },
-]
-
-const accentColors = {
-  undefined: 'rgba(124,199,255,0.08)',
-  purple: 'rgba(167,139,250,0.08)',
-  green: 'rgba(74,222,128,0.08)',
-}
+const VALUES = [
+  { n: '01', titleKey: 'about.v1.title', descKey: 'about.v1.desc' },
+  { n: '02', titleKey: 'about.v2.title', descKey: 'about.v2.desc' },
+  { n: '03', titleKey: 'about.v3.title', descKey: 'about.v3.desc' },
+] as const
 
 export default function AboutPreview() {
   const { t } = useI18n()
-  const reduced = useReducedMotion() ?? false
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section ref={ref} className="relative py-24 md:py-32">
-      <div className="max-w-[1240px] mx-auto px-6">
-        {/* Header — not centered, offset left */}
-        <div className="max-w-[500px]">
-          <motion.p
-            initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.45, ease: ease.out }}
-            className="text-[#7cc7ff] text-sm font-semibold tracking-wider uppercase mb-4"
-          >
-            {t('about.kicker')}
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: reduced ? 0 : 14 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.06, ease: ease.out }}
-            className="text-[2rem] md:text-[2.6rem] font-extrabold text-[#eef2ff] leading-tight tracking-tight"
-          >
-            {t('about.title')}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: reduced ? 0 : 12 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.45, delay: 0.12, ease: ease.out }}
-            className="mt-4 text-[#8896b8] text-base leading-relaxed"
-          >
-            {t('about.desc')}
-          </motion.p>
-        </div>
-
-        {/* Cards — asymmetric stagger, not equal-width grid */}
-        <div className="mt-14 grid md:grid-cols-3 gap-5">
-          {values.map((v, i) => {
-            const bg = accentColors[v.accent ?? 'undefined' as keyof typeof accentColors] ?? accentColors['undefined']
-            return (
-              <motion.div
-                key={v.titleKey}
-                initial={{ opacity: 0, y: reduced ? 0 : 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.18 + i * 0.07,
-                  ease: ease.out,
-                }}
-                style={{}}
-                className="card-base p-7 flex flex-col gap-4"
-              >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ background: bg }}
-                >
-                  {v.icon}
-                </div>
-                <div>
-                  <h3 className="text-[#eef2ff] font-semibold text-base mb-2">{t(v.titleKey)}</h3>
-                  <p className="text-[#8896b8] text-sm leading-relaxed">{t(v.descKey)}</p>
-                </div>
-              </motion.div>
-            )
-          })}
-        </div>
-
-        {/* About link */}
-        <motion.div
-          initial={{ opacity: 0, y: reduced ? 0 : 10 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4, delay: 0.42, ease: ease.out }}
-          className="mt-10"
-        >
-          <Link href="/about" className="btn-outline">
+    <section className="py-24 md:py-32 border-t border-hairline">
+      <div className="max-w-[1240px] mx-auto px-6 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20">
+        <Reveal>
+          <span className="tag">{t('about.kicker')}</span>
+          <h2 className="display mt-5 text-[36px] md:text-[48px] text-white text-balance">{t('about.title')}</h2>
+          <p className="mt-5 text-[17px] leading-[1.6] text-text-2 max-w-[34rem]">{t('about.desc')}</p>
+          <Link href="/about/" className="btn-secondary mt-8">
             {t('about.btn')}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
+            <ArrowRightIcon />
           </Link>
-        </motion.div>
+        </Reveal>
+
+        <Reveal delay={0.06}>
+          <ol className="grid gap-4">
+            {VALUES.map((v) => (
+              <li key={v.n} className="rounded-[24px] bg-violet-tint text-card-ink p-6 md:p-7 grid grid-cols-[auto_1fr] gap-x-5">
+                <span className="font-display font-extrabold text-[28px] leading-none text-violet tabular">{v.n}</span>
+                <div>
+                  <h3 className="text-[18px] font-bold leading-snug">{t(v.titleKey)}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.55] text-card-muted">{t(v.descKey)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </div>
     </section>
   )

@@ -1,0 +1,13 @@
+All fonts: SIL Open Font License 1.1 (https://openfontlicense.org), distributed via Google Fonts / @fontsource.
+- Instrument Serif
+- Inter Tight
+- Lilita One
+- Rubik
+- Syne
+- DM Sans
+- Space Grotesk
+- JetBrains Mono
+- Young Serif
+- Outfit
+- Anton
+- Space Mono
