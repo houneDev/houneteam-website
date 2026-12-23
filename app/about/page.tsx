@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useI18n } from '@/lib/i18n'
-import { GAMES } from '@/lib/games'
+import { LIVE_GAMES } from '@/lib/games'
 import { COMPANY, EMAIL, MAILTO } from '@/lib/site'
 import Reveal from '@/components/ui/Reveal'
 
@@ -94,7 +94,7 @@ export default function AboutPage() {
             <Row label={t('company.address')}>{COMPANY.address ?? t('company.location')}</Row>
             {COMPANY.founded && <Row label={t('company.founded')}>{COMPANY.founded}</Row>}
             <Row label={t('company.business')}>{t('company.business.value')}</Row>
-            <Row label={t('company.games')}>{GAMES.map((g) => g.name).join(', ')}</Row>
+            <Row label={t('company.games')}>{LIVE_GAMES.map((g) => g.name).join(', ')}</Row>
             <Row label={t('company.contact')}>
               <a href={MAILTO} className="link">{EMAIL}</a>
             </Row>

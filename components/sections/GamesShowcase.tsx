@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useI18n, type TranslationKey } from '@/lib/i18n'
-import { GAMES, type Game } from '@/lib/games'
+import { LIVE_GAMES, SOON_GAMES, type Game } from '@/lib/games'
 import StoreLinks from '@/components/ui/StoreLinks'
 import Reveal from '@/components/ui/Reveal'
 import { ArrowRightIcon } from '@/components/ui/icons'
@@ -37,8 +37,8 @@ function GameCard({ game, large }: { game: Game; large?: boolean }) {
 
 export default function GamesShowcase() {
   const { t } = useI18n()
-  const featured = GAMES.slice(0, 2)
-  const rest = GAMES.slice(2)
+  const featured = LIVE_GAMES.slice(0, 2)
+  const rest = LIVE_GAMES.slice(2)
 
   return (
     <section className="py-24 md:py-32">
@@ -65,6 +65,24 @@ export default function GamesShowcase() {
             <GameCard key={g.id} game={g} />
           ))}
         </Reveal>
+        {SOON_GAMES.map((g) => (
+          <Link
+            key={g.id}
+            href={`/games/#${g.id}`}
+            className="mt-4 card-base p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 transition-colors duration-150 hover:border-[rgba(255,255,255,0.18)]"
+          >
+            <Image src={g.icon} alt={`${g.name} icon`} width={64} height={64} className="w-16 h-16 rounded-[18px] flex-shrink-0 no-drag" />
+            <div className="flex-1 min-w-0">
+              <p className="text-[12px] font-bold tracking-[0.08em] uppercase text-lime">{t('game.badge.soon')} · {t('game.status.soon')}</p>
+              <h3 className="mt-1 text-[20px] font-bold text-white">{g.name}</h3>
+              <p className="mt-1 text-[15px] text-text-2">{t(`game.${g.id}.desc` as TranslationKey)}</p>
+            </div>
+            <span className="btn-secondary self-start sm:self-center flex-shrink-0">
+              {t('games.more')}
+              <ArrowRightIcon />
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
   )

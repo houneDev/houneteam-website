@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { useI18n, type TranslationKey } from '@/lib/i18n'
@@ -8,7 +8,7 @@ import { EMAIL, LINKEDIN_URL, WEB3FORMS_ACCESS_KEY, WEB3FORMS_HCAPTCHA_SITEKEY }
 import Reveal from '@/components/ui/Reveal'
 import { CheckIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 
-const TOPICS = ['publishing', 'partnership', 'ads', 'press', 'support', 'other'] as const
+const TOPICS = ['publishing', 'partnership', 'ads', 'press', 'support', 'closedtest', 'other'] as const
 type Topic = (typeof TOPICS)[number]
 
 type Fields = { name: string; email: string; company: string; topic: Topic; message: string; consent: boolean }
@@ -25,6 +25,7 @@ const TOPIC_EN: Record<Topic, string> = {
   ads: 'Advertising',
   press: 'Press',
   support: 'Player support',
+  closedtest: 'Closed test (Just a Tire)',
   other: 'Other',
 }
 
@@ -60,12 +61,17 @@ function Field({
   )
 }
 
-function CopyEmail() {
+function CopyEmail({ onViolet = false }: { onViolet?: boolean }) {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
   return (
-    <div className="flex items-center gap-3">
-      <span className="text-[16px] text-white">{EMAIL}</span>
+    <div className="flex flex-wrap items-center gap-3">
+      <a
+        href={`mailto:${EMAIL}`}
+        className={`text-[16px] font-semibold text-white underline underline-offset-4 ${onViolet ? 'decoration-white/40 hover:decoration-white' : 'decoration-white/30 hover:decoration-white'}`}
+      >
+        {EMAIL}
+      </a>
       <button
         type="button"
         onClick={async () => {
@@ -77,7 +83,11 @@ function CopyEmail() {
             /* clipboard blocked: the address stays visible to copy by hand */
           }
         }}
-        className="h-8 px-3 rounded-full text-[13px] font-semibold border border-[rgba(255,255,255,0.24)] text-text-2 hover:text-white hover:border-[rgba(255,255,255,0.5)] transition-colors duration-150"
+        className={`h-8 px-3 rounded-full text-[13px] font-semibold border transition-colors duration-150 ${
+          onViolet
+            ? 'border-[rgba(255,255,255,0.4)] text-white hover:bg-[rgba(255,255,255,0.12)]'
+            : 'border-[rgba(255,255,255,0.24)] text-text-2 hover:text-white hover:border-[rgba(255,255,255,0.5)]'
+        }`}
       >
         {copied ? t('contactpage.aside.copied') : t('contactpage.aside.copy')}
       </button>
@@ -94,6 +104,14 @@ export default function ContactPage() {
   const [captchaToken, setCaptchaToken] = useState('')
   const captchaRef = useRef<HCaptcha>(null)
   const botRef = useRef<HTMLInputElement>(null)
+
+  // Preselect a topic from the link, e.g. /contact/?topic=closedtest
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get('topic')
+    if (topic && (TOPICS as readonly string[]).includes(topic)) {
+      setF((prev) => ({ ...prev, topic: topic as Topic }))
+    }
+  }, [])
 
   const set = <K extends keyof Fields>(k: K, v: Fields[K]) => {
     setF((prev) => ({ ...prev, [k]: v }))
@@ -166,6 +184,10 @@ export default function ContactPage() {
             <span className="tag">{t('contactpage.kicker')}</span>
             <h1 className="display mt-6 text-[44px] md:text-[64px] text-white">{t('contactpage.title')}</h1>
             <p className="mt-4 text-[17px] md:text-[19px] text-white max-w-[40rem]">{t('contactpage.desc')}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="text-[16px] text-white">{t('contactpage.direct')}</span>
+              <CopyEmail onViolet />
+            </div>
           </Reveal>
         </div>
       </header>

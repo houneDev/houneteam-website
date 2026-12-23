@@ -7,6 +7,7 @@ import { GAMES, platformsOf } from '@/lib/games'
 import { PLAY_DEV_URL } from '@/lib/site'
 import ContactCTA from '@/components/sections/ContactCTA'
 import StoreLinks from '@/components/ui/StoreLinks'
+import ShotStrip from '@/components/ui/ShotStrip'
 import Reveal from '@/components/ui/Reveal'
 import { CheckIcon, GooglePlayIcon } from '@/components/ui/icons'
 
@@ -28,7 +29,8 @@ export default function GamesPage() {
       <div className="max-w-[1240px] mx-auto px-6 py-16 md:py-24 flex flex-col gap-6">
         {GAMES.map((g) => (
           <Reveal key={g.id}>
-            <article id={g.id} className="card-white overflow-hidden grid lg:grid-cols-[1.2fr_1fr]">
+            <article id={g.id} className="card-white overflow-hidden">
+              <div className="grid lg:grid-cols-[1.2fr_1fr]">
               <div className="p-6 md:p-10">
                 <div className="flex items-center gap-5">
                   <Image
@@ -39,16 +41,32 @@ export default function GamesPage() {
                     className="w-20 h-20 md:w-24 md:h-24 rounded-[22px] flex-shrink-0 no-drag"
                   />
                   <div className="min-w-0">
-                    <p className="text-[12px] font-bold tracking-[0.08em] uppercase text-violet">{t(g.genreKey)}</p>
+                    <p className="text-[12px] font-bold tracking-[0.08em] uppercase text-violet">
+                      {t(g.genreKey)}
+                      {g.status === 'soon' && (
+                        <span className="ml-2 inline-flex items-center h-5 px-2 rounded-full bg-lime text-card-ink tracking-[0.06em]">
+                          {t('game.badge.soon')}
+                        </span>
+                      )}
+                    </p>
                     <h2 className="mt-1 text-[24px] md:text-[30px] font-bold leading-tight text-card-ink">{g.name}</h2>
-                    <p className="mt-1 text-[14px] text-card-muted">{platformsOf(g)}</p>
+                    <p className="mt-1 text-[14px] text-card-muted">
+                      {platformsOf(g)}
+                      {g.status === 'soon' && <> · {t('game.status.soon')}</>}
+                    </p>
                   </div>
                 </div>
                 <p className="mt-6 text-[16px] leading-[1.6] text-card-muted max-w-[40rem]">
                   {t(`game.${g.id}.desc` as TranslationKey)}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <StoreLinks game={g} />
+                  {g.status === 'soon' ? (
+                    <Link href="/contact/?topic=closedtest" className="btn-ink">
+                      {t('game.soon.cta')}
+                    </Link>
+                  ) : (
+                    <StoreLinks game={g} />
+                  )}
                   {g.creditsUrl && (
                     <Link
                       href={g.creditsUrl + '/'}
@@ -72,6 +90,10 @@ export default function GamesPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+              </div>
+              <div className="px-6 md:px-10 py-6 md:py-8 border-t border-card-line">
+                <ShotStrip game={g} label={t('game.screenshots')} />
               </div>
             </article>
           </Reveal>

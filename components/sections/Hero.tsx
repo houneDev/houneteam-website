@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useI18n } from '@/lib/i18n'
-import { GAMES, GAME_COUNT } from '@/lib/games'
+import { GAME_COUNT, LIVE_GAMES, SOON_GAMES } from '@/lib/games'
 import { StoreMarks } from '@/components/ui/StoreLinks'
 
 // Objects from the Lumo games, gathered around the game card. Decorative only.
@@ -84,6 +84,7 @@ export default function Hero() {
               width={f.w}
               height={f.h}
               draggable={false}
+              loading="eager"
               className={`floater ${f.slow ? 'floater-slow' : ''} absolute h-auto no-drag pointer-events-none ${f.front ? 'z-20' : 'z-0'} ${f.cls}`}
               style={{ animationDelay: f.delay }}
             />
@@ -94,7 +95,7 @@ export default function Hero() {
               {t('hero.shelf.label')}
             </p>
             <ul className="flex flex-col">
-              {GAMES.map((g) => (
+              {LIVE_GAMES.map((g) => (
                 <li key={g.id}>
                   <Link
                     href={`/games/#${g.id}`}
@@ -105,6 +106,7 @@ export default function Hero() {
                       alt=""
                       width={56}
                       height={56}
+                      priority
                       className="w-12 h-12 sm:w-14 sm:h-14 rounded-[14px] flex-shrink-0 no-drag"
                     />
                     <span className="flex-1 min-w-0">
@@ -116,6 +118,20 @@ export default function Hero() {
                 </li>
               ))}
             </ul>
+            {SOON_GAMES.map((g) => (
+              <Link
+                key={g.id}
+                href={`/games/#${g.id}`}
+                className="mt-1 flex items-center gap-4 p-3 rounded-2xl border border-dashed border-card-line transition-colors duration-150 hover:bg-card-tint"
+              >
+                <Image src={g.icon} alt="" width={56} height={56} priority className="w-12 h-12 sm:w-14 sm:h-14 rounded-[14px] flex-shrink-0 no-drag" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[16px] font-semibold text-card-ink truncate">{g.name}</span>
+                  <span className="block text-[13px] text-card-muted truncate">{t('game.status.soon')}</span>
+                </span>
+                <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-violet">{t('game.badge.soon')}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

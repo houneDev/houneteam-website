@@ -3,12 +3,12 @@ import './globals.css'
 import { I18nProvider } from '@/lib/i18n'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import { GAMES } from '@/lib/games'
+import { LIVE_GAMES } from '@/lib/games'
 import { EMAIL, LINKEDIN_URL, PLAY_DEV_URL } from '@/lib/site'
 
 const DESCRIPTION =
   'HouneTeam is a small mobile game studio based in Japan. We make puzzle, arcade and idle games for iOS and Android: ' +
-  GAMES.map((g) => g.name).join(', ') +
+  LIVE_GAMES.map((g) => g.name).join(', ') +
   '.'
 
 export const metadata: Metadata = {
