@@ -5,29 +5,48 @@ import Link from 'next/link'
 import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { useI18n, type TranslationKey } from '@/lib/i18n'
 import { EMAIL, LINKEDIN_URL, WEB3FORMS_ACCESS_KEY, WEB3FORMS_HCAPTCHA_SITEKEY } from '@/lib/site'
+import { GAMES } from '@/lib/games'
 import Reveal from '@/components/ui/Reveal'
 import { CheckIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 
-const TOPICS = ['publishing', 'partnership', 'ads', 'press', 'support', 'closedtest', 'other'] as const
-type Topic = (typeof TOPICS)[number]
+// Topics for players and for business, plus a catch-all
+const PLAYER_TOPICS = ['support', 'feedback', 'beta', 'deletion'] as const
+const BUSINESS_TOPICS = ['publishing', 'partnership', 'ads', 'press'] as const
+const TOPICS = [...PLAYER_TOPICS, ...BUSINESS_TOPICS, 'other'] as const
+type Topic = (typeof TOPICS)[number] | ''
+const isPlayerTopic = (t: Topic) => (PLAYER_TOPICS as readonly string[]).includes(t)
 
-type Fields = { name: string; email: string; company: string; topic: Topic; message: string; consent: boolean }
+type Fields = {
+  name: string
+  email: string
+  company: string
+  topic: Topic
+  game: string
+  device: string
+  message: string
+  consent: boolean
+}
 type Errors = Partial<Record<keyof Fields | 'captcha', TranslationKey>>
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
-const EMPTY: Fields = { name: '', email: '', company: '', topic: 'publishing', message: '', consent: false }
+const EMPTY: Fields = { name: '', email: '', company: '', topic: '', game: '', device: '', message: '', consent: false }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 // English topic names for the email subject, whatever language the visitor uses
-const TOPIC_EN: Record<Topic, string> = {
+const TOPIC_EN: Record<Exclude<Topic, ''>, string> = {
+  support: 'Player support',
+  feedback: 'Player feedback',
+  beta: 'Beta test request',
+  deletion: 'Data deletion request',
   publishing: 'Publishing',
   partnership: 'Partnership',
   ads: 'Advertising',
   press: 'Press',
-  support: 'Player support',
-  closedtest: 'Closed test (Just a Tire)',
   other: 'Other',
 }
+
+const SELECT_CLS =
+  "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235e5a78%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-no-repeat bg-[right_16px_center] pr-10"
 
 const inputCls =
   'w-full h-12 px-4 rounded-xl bg-card-tint border text-[15px] text-card-ink placeholder:text-card-muted/70 outline-none transition-colors duration-150 focus:bg-white focus:border-violet'
@@ -105,13 +124,19 @@ export default function ContactPage() {
   const captchaRef = useRef<HCaptcha>(null)
   const botRef = useRef<HTMLInputElement>(null)
 
-  // Preselect a topic from the link, e.g. /contact/?topic=closedtest
+  // Preselect topic and game from the link, e.g. /contact/?topic=beta&game=justatire
   useEffect(() => {
-    const topic = new URLSearchParams(window.location.search).get('topic')
-    if (topic && (TOPICS as readonly string[]).includes(topic)) {
-      setF((prev) => ({ ...prev, topic: topic as Topic }))
-    }
+    const q = new URLSearchParams(window.location.search)
+    const topic = q.get('topic')
+    const game = q.get('game')
+    setF((prev) => ({
+      ...prev,
+      topic: topic && (TOPICS as readonly string[]).includes(topic) ? (topic as Topic) : prev.topic,
+      game: game && GAMES.some((g) => g.id === game) ? game : prev.game,
+    }))
   }, [])
+
+  const player = isPlayerTopic(f.topic)
 
   const set = <K extends keyof Fields>(k: K, v: Fields[K]) => {
     setF((prev) => ({ ...prev, [k]: v }))
@@ -121,6 +146,7 @@ export default function ContactPage() {
   function validate(): Errors {
     const e: Errors = {}
     if (!f.name.trim()) e.name = 'contactpage.err.required'
+    if (!f.topic) e.topic = 'contactpage.err.required'
     if (!f.email.trim()) e.email = 'contactpage.err.required'
     else if (!EMAIL_RE.test(f.email.trim())) e.email = 'contactpage.err.email'
     if (!f.message.trim()) e.message = 'contactpage.err.required'
@@ -137,14 +163,18 @@ export default function ContactPage() {
 
     setStatus('sending')
     try {
+      const topicEn = TOPIC_EN[f.topic as Exclude<Topic, ''>]
+      const gameName = player ? GAMES.find((g) => g.id === f.game)?.name ?? (f.game ? 'Other' : '') : ''
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `[houneteam.com] ${TOPIC_EN[f.topic]}: ${f.name.trim()}`,
+        subject: `[houneteam.com] ${topicEn}${gameName ? ` · ${gameName}` : ''}: ${f.name.trim()}`,
         from_name: 'houneteam.com contact form',
         name: f.name.trim(),
         email: f.email.trim(), // Web3Forms uses this as reply-to
-        company: f.company.trim() || '-',
-        topic: TOPIC_EN[f.topic],
+        topic: topicEn,
+        ...(player ? { game: gameName || '-' } : {}),
+        ...(f.topic === 'support' ? { device: f.device.trim() || '-' } : {}),
+        ...(player ? {} : { company: f.company.trim() || '-' }),
         message: f.message.trim(),
         language: lang,
         botcheck: botRef.current?.checked ?? false,
@@ -237,32 +267,83 @@ export default function ContactPage() {
               </div>
 
               <div className="grid sm:grid-cols-2 gap-6">
-                <Field id="company" label={t('contactpage.f.company')} optional={t('contactpage.f.optional')}>
-                  <input
-                    id="company"
-                    name="company"
-                    autoComplete="organization"
-                    value={f.company}
-                    onChange={(e) => set('company', e.target.value)}
-                    className={`${inputCls} border-card-line`}
-                  />
-                </Field>
-                <Field id="topic" label={t('contactpage.f.topic')}>
+                <Field id="topic" label={t('contactpage.f.topic')} error={err('topic')}>
                   <select
                     id="topic"
                     name="topic"
                     value={f.topic}
                     onChange={(e) => set('topic', e.target.value as Topic)}
-                    className={`${inputCls} border-card-line appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235e5a78%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-no-repeat bg-[right_16px_center] pr-10`}
+                    className={`${inputCls} ${borderFor('topic')} ${f.topic ? '' : 'text-card-muted'} ${SELECT_CLS}`}
+                    {...aria('topic')}
                   >
-                    {TOPICS.map((tp) => (
-                      <option key={tp} value={tp}>
-                        {t(`contactpage.topic.${tp}` as TranslationKey)}
-                      </option>
-                    ))}
+                    <option value="" disabled>
+                      {t('contactpage.f.topic.choose')}
+                    </option>
+                    <optgroup label={t('contactpage.group.players')}>
+                      {PLAYER_TOPICS.map((tp) => (
+                        <option key={tp} value={tp}>
+                          {t(`contactpage.topic.${tp}` as TranslationKey)}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label={t('contactpage.group.business')}>
+                      {BUSINESS_TOPICS.map((tp) => (
+                        <option key={tp} value={tp}>
+                          {t(`contactpage.topic.${tp}` as TranslationKey)}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <option value="other">{t('contactpage.topic.other')}</option>
                   </select>
                 </Field>
+
+                {player ? (
+                  <Field id="game" label={t('contactpage.f.game')} optional={t('contactpage.f.optional')}>
+                    <select
+                      id="game"
+                      name="game"
+                      value={f.game}
+                      onChange={(e) => set('game', e.target.value)}
+                      className={`${inputCls} border-card-line ${SELECT_CLS}`}
+                    >
+                      <option value="">{t('contactpage.f.game.other')}</option>
+                      {GAMES.map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                ) : (
+                  <Field
+                    id="company"
+                    label={t('contactpage.f.company')}
+                    optional={t('contactpage.f.optional')}
+                  >
+                    <input
+                      id="company"
+                      name="company"
+                      autoComplete="organization"
+                      value={f.company}
+                      onChange={(e) => set('company', e.target.value)}
+                      className={`${inputCls} border-card-line`}
+                    />
+                  </Field>
+                )}
               </div>
+
+              {f.topic === 'support' && (
+                <Field id="device" label={t('contactpage.f.device')} optional={t('contactpage.f.optional')}>
+                  <input
+                    id="device"
+                    name="device"
+                    placeholder={t('contactpage.f.device.ph')}
+                    value={f.device}
+                    onChange={(e) => set('device', e.target.value)}
+                    className={`${inputCls} border-card-line`}
+                  />
+                </Field>
+              )}
 
               <Field id="message" label={t('contactpage.f.message')} error={err('message')}>
                 <textarea

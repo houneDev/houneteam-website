@@ -61,7 +61,7 @@ export default function GamesPage() {
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4">
                   {g.status === 'soon' ? (
-                    <Link href="/contact/?topic=closedtest" className="btn-ink">
+                    <Link href={`/contact/?topic=beta&game=${g.id}`} className="btn-ink">
                       {t('game.soon.cta')}
                     </Link>
                   ) : (

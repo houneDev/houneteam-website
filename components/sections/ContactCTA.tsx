@@ -22,7 +22,7 @@ export default function ContactCTA() {
             </a>
           </div>
           <div className="flex flex-wrap md:flex-col gap-3 md:min-w-[220px]">
-            <Link href="/contact/" className="btn-primary">
+            <Link href="/contact/?topic=partnership" className="btn-primary">
               <MailIcon />
               {t('contact.btn.touch')}
             </Link>

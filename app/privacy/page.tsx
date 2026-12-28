@@ -11,12 +11,12 @@ export default function PrivacyPage() {
       kicker={t('privacy.kicker')}
       title={t('privacy.title')}
       desc={t('privacy.desc')}
-      effectiveDate="2026-12-28"
+      effectiveDate="2026-12-29"
     >
       <div className="legal-content">
         <section>
           <h2>1. Summary</h2>
-          <p>HouneTeam makes casual mobile games published on Google Play and the Apple App Store: <strong>Lumo Idle Park</strong>, <strong>Lumo Snow Rush</strong>, <strong>Jellyjam</strong>, <strong>Sortery</strong> and <strong>Arrow Nights</strong>, with <strong>Just a Tire</strong> in a closed test on Google Play and <strong>Harvest Sorter</strong> coming to Google Play. To operate our games and improve them, we integrate third-party SDKs for analytics, crash reporting, advertising mediation, install attribution, consent management, notifications, and cloud saves.</p>
+          <p>HouneTeam makes casual mobile games published on Google Play and the Apple App Store: <strong>Lumo Idle Park</strong>, <strong>Lumo Snow Rush</strong>, <strong>Jellyjam</strong>, <strong>Sortery</strong> and <strong>Arrow Nights</strong>, with <strong>Just a Tire</strong> in a closed test on Google Play and <strong>Harvest Sorter</strong> coming to the Apple App Store and Google Play. To operate our games and improve them, we integrate third-party SDKs for analytics, crash reporting, advertising mediation, install attribution, consent management, notifications, and cloud saves.</p>
           <p>This Privacy Policy lists every category of data we or our integrated providers collect, what each provider does with it, how long we retain it, what choices you have, and who to contact. It applies to all current and future HouneTeam games unless a specific game&apos;s store listing or in-app notice states otherwise. Each title integrates only a subset of the SDKs listed below; the table in §5.0 shows which game uses which provider.</p>
           <p><strong>HouneTeam</strong> (trade name Houne Team, a sole proprietorship operated by Daniil Tulin, Hyogo, Japan) is the data controller for the data collected through our games. Contact: <a href="mailto:info@houneteam.com">info@houneteam.com</a>. Jurisdiction: Japan.</p>
         </section>
@@ -131,7 +131,7 @@ export default function PrivacyPage() {
             </table>
           </div>
           <p>* Some builds of a game may be distributed with Voodoo&apos;s publishing SDK (§5.7). In those builds the Voodoo SDK, Adjust and GameAnalytics are active and AppsFlyer and in-game ads are switched off. The Voodoo SDK is packaged in every title but only starts in those builds. Just a Tire and Harvest Sorter are distributed in this way.</p>
-          <p><strong>Harvest Sorter</strong> is being prepared for release on Google Play; the table shows the services its released version uses.</p>
+          <p><strong>Harvest Sorter</strong> is being prepared for release on the Apple App Store and Google Play; the table shows the services its released version uses.</p>
 
           <h3>5.1 Firebase (Google LLC / Google Ireland Limited)</h3>
           <ul>
@@ -317,7 +317,7 @@ export default function PrivacyPage() {
           <p>You can ask us to delete the data associated with your game account at any time. This section explains how to request deletion, what gets removed, and what stays.</p>
 
           <h3>16.1 How to request deletion</h3>
-          <p>Email <a href="mailto:info@houneteam.com">info@houneteam.com</a> with the subject line <strong>Data deletion request</strong> and include:</p>
+          <p>Email <a href="mailto:info@houneteam.com">info@houneteam.com</a> with the subject line <strong>Data deletion request</strong>, or use the <a href="/contact/?topic=deletion">contact form</a> with the topic <strong>Data deletion request</strong>, and include:</p>
           <ul>
             <li>The game name as it appears on the store.</li>
             <li>Your platform (Android or iOS).</li>

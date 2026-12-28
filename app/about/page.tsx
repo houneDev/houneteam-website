@@ -112,7 +112,7 @@ export default function AboutPage() {
             <p className="mt-3 text-[16px] leading-[1.6] text-white max-w-[30rem]">{t('aboutpage.cta.desc')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/contact/" className="btn-primary">
+            <Link href="/contact/?topic=partnership" className="btn-primary">
               {t('aboutpage.cta.btn1')}
             </Link>
             <Link href="/games/" className="btn-frost">

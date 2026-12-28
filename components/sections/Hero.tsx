@@ -49,7 +49,7 @@ export default function Hero() {
             <Link href="/games/" className="btn-primary">
               {t('hero.btn.games')}
             </Link>
-            <Link href="/contact/" className="btn-frost">
+            <Link href="/contact/?topic=partnership" className="btn-frost">
               {t('hero.btn.partner')}
             </Link>
           </div>
