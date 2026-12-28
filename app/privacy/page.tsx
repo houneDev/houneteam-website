@@ -11,12 +11,12 @@ export default function PrivacyPage() {
       kicker={t('privacy.kicker')}
       title={t('privacy.title')}
       desc={t('privacy.desc')}
-      effectiveDate="2026-12-23"
+      effectiveDate="2026-12-28"
     >
       <div className="legal-content">
         <section>
           <h2>1. Summary</h2>
-          <p>HouneTeam makes casual mobile games published on Google Play and the Apple App Store: <strong>Lumo Idle Park</strong>, <strong>Lumo Snow Rush</strong>, <strong>Jellyjam</strong>, <strong>Sortery</strong> and <strong>Arrow Nights</strong>. To operate our games and improve them, we integrate third-party SDKs for analytics, crash reporting, advertising mediation, install attribution, consent management, notifications, and cloud saves.</p>
+          <p>HouneTeam makes casual mobile games published on Google Play and the Apple App Store: <strong>Lumo Idle Park</strong>, <strong>Lumo Snow Rush</strong>, <strong>Jellyjam</strong>, <strong>Sortery</strong> and <strong>Arrow Nights</strong>, with <strong>Just a Tire</strong> in a closed test on Google Play and <strong>Harvest Sorter</strong> coming to Google Play. To operate our games and improve them, we integrate third-party SDKs for analytics, crash reporting, advertising mediation, install attribution, consent management, notifications, and cloud saves.</p>
           <p>This Privacy Policy lists every category of data we or our integrated providers collect, what each provider does with it, how long we retain it, what choices you have, and who to contact. It applies to all current and future HouneTeam games unless a specific game&apos;s store listing or in-app notice states otherwise. Each title integrates only a subset of the SDKs listed below; the table in §5.0 shows which game uses which provider.</p>
           <p><strong>HouneTeam</strong> (trade name Houne Team, a sole proprietorship operated by Daniil Tulin, Hyogo, Japan) is the data controller for the data collected through our games. Contact: <a href="mailto:info@houneteam.com">info@houneteam.com</a>. Jurisdiction: Japan.</p>
         </section>
@@ -111,24 +111,27 @@ export default function PrivacyPage() {
                   <th>Jellyjam</th>
                   <th>Sortery</th>
                   <th>Arrow Nights</th>
+                  <th>Just a Tire</th>
+                  <th>Harvest Sorter</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Firebase Analytics</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Firebase Crashlytics, Remote Config</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes</td><td>&mdash;</td></tr>
-                <tr><td>Firebase App Check</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                <tr><td>Firebase Firestore, Authentication, Cloud Messaging</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                <tr><td>AppsFlyer</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes*</td><td>Yes</td></tr>
-                <tr><td>Unity LevelPlay and mediated ad networks</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes*</td><td>Yes</td></tr>
-                <tr><td>Meta (Facebook) SDK</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Voodoo SDK, Adjust, GameAnalytics</td><td>&mdash;*</td><td>&mdash;*</td><td>Yes</td><td>Yes*</td><td>&mdash;*</td></tr>
-                <tr><td>Google User Messaging Platform (consent)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Yes</td></tr>
-                <tr><td>Google Play Games / Apple Game Center</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-                <tr><td>In-app purchases (Google Play / App Store)</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Firebase Analytics</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Firebase Crashlytics, Remote Config</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes</td><td>&mdash;</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Firebase App Check</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Firebase Firestore, Authentication, Cloud Messaging</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>AppsFlyer</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes*</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Unity LevelPlay and mediated ad networks</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes*</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Meta (Facebook) SDK</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Voodoo SDK, Adjust, GameAnalytics</td><td>&mdash;*</td><td>&mdash;*</td><td>Yes</td><td>Yes*</td><td>&mdash;*</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Google User Messaging Platform (consent)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Google Play Games / Apple Game Center</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>In-app purchases (Google Play / App Store)</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
               </tbody>
             </table>
           </div>
-          <p>* Some builds of a game may be distributed with Voodoo&apos;s publishing SDK (§5.7). In those builds the Voodoo SDK, Adjust and GameAnalytics are active and AppsFlyer and in-game ads are switched off. The Voodoo SDK is packaged in every title but only starts in those builds.</p>
+          <p>* Some builds of a game may be distributed with Voodoo&apos;s publishing SDK (§5.7). In those builds the Voodoo SDK, Adjust and GameAnalytics are active and AppsFlyer and in-game ads are switched off. The Voodoo SDK is packaged in every title but only starts in those builds. Just a Tire and Harvest Sorter are distributed in this way.</p>
+          <p><strong>Harvest Sorter</strong> is being prepared for release on Google Play; the table shows the services its released version uses.</p>
 
           <h3>5.1 Firebase (Google LLC / Google Ireland Limited)</h3>
           <ul>
@@ -137,7 +140,7 @@ export default function PrivacyPage() {
             <li><strong>Firebase Firestore</strong> &mdash; cloud saves, player profile, in-game gifts.</li>
             <li><strong>Firebase Authentication</strong> &mdash; pseudonymous user ID used to bind cloud saves to your platform sign-in.</li>
             <li><strong>Firebase Cloud Messaging (FCM)</strong> &mdash; APNs / FCM push tokens, message delivery receipts.</li>
-            <li><strong>Firebase Remote Config</strong> &mdash; fetches server-side game balance values; no personal data is sent beyond the Installations ID.</li>
+            <li><strong>Firebase Remote Config and A/B Testing</strong> &mdash; fetch server-side game balance values and assign test variants; no personal data is sent beyond the Installations ID.</li>
             <li><strong>Firebase App Check</strong> &mdash; device attestation token (Play Integrity / App Attest) to protect backend endpoints; no personal data leaves the device.</li>
           </ul>
           <p>Links: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">Firebase Privacy and Security</a> · <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a> · <a href="https://firebase.google.com/docs/crashlytics/data-collection" rel="noopener noreferrer" target="_blank">Crashlytics Data Collection</a></p>
@@ -155,7 +158,7 @@ export default function PrivacyPage() {
           <p>Links: <a href="https://www.appsflyer.com/legal/privacy-policy/" rel="noopener noreferrer" target="_blank">AppsFlyer Privacy Policy</a> · <a href="https://www.appsflyer.com/legal/services-privacy-policy/" rel="noopener noreferrer" target="_blank">AppsFlyer Services Privacy Policy</a> · <a href="https://www.appsflyer.com/legal/opt-out/" rel="noopener noreferrer" target="_blank">AppsFlyer Opt-Out</a></p>
 
           <h3>5.3 Unity LevelPlay / IronSource (ironSource Ltd., a Unity company)</h3>
-          <p>We use Unity LevelPlay (formerly ironSource Mediation) to orchestrate ad delivery across multiple ad networks. The mediation SDK and the integrated ad networks process advertising identifiers and ad interaction data. Jellyjam shows no ads.</p>
+          <p>We use Unity LevelPlay (formerly ironSource Mediation) to orchestrate ad delivery across multiple ad networks. The mediation SDK and the integrated ad networks process advertising identifiers and ad interaction data. Jellyjam and Just a Tire show no ads.</p>
           <p>Mediated ad networks currently include (not every network is used in every game):</p>
           <ul>
             <li><strong>ironSource</strong> (Unity company) &mdash; direct ad serving.</li>
@@ -182,12 +185,14 @@ export default function PrivacyPage() {
           <p>Links: <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">Meta Privacy Policy</a> · <a href="https://www.facebook.com/legal/terms/businesstools" rel="noopener noreferrer" target="_blank">Meta Business Tools Terms</a></p>
 
           <h3>5.7 Voodoo publishing SDK, Adjust and GameAnalytics</h3>
-          <p>Jellyjam, and builds of other titles distributed with the publisher Voodoo (Voodoo SAS, France), include Voodoo&apos;s publishing SDK. In those builds:</p>
+          <p>Jellyjam, Just a Tire, Harvest Sorter, and builds of other titles distributed with the publisher Voodoo (Voodoo SAS, France), include Voodoo&apos;s publishing SDK. In those builds:</p>
           <ul>
             <li><strong>Voodoo Analytics</strong> receives gameplay and session events, device information and pseudonymous identifiers, and Voodoo shows its own privacy consent screen where required.</li>
+            <li><strong>Voodoo&apos;s consent service</strong> is contacted when the game starts and receives your IP address to determine whether a consent screen is required in your region.</li>
             <li><strong>Adjust</strong> (Adjust GmbH, Germany) performs install attribution and fraud prevention using the advertising identifier, IP address in transit, and device information.</li>
             <li><strong>GameAnalytics</strong> (GameAnalytics ApS) receives gameplay events, session data and device information for analytics.</li>
           </ul>
+          <p>Adjust and the Meta SDK start only after you allow advertising measurement on that consent screen, or where no consent is required in your region; GameAnalytics and Voodoo Analytics start after analytics consent. These SDKs may read the Google Advertising ID and the App Set ID on Android (§6.2).</p>
           <p>Links: <a href="https://voodoo.io/privacy" rel="noopener noreferrer" target="_blank">Voodoo Privacy Policy</a> · <a href="https://www.adjust.com/terms/privacy-policy/" rel="noopener noreferrer" target="_blank">Adjust Privacy Policy</a> · <a href="https://www.gameanalytics.com/trust/privacy-notice" rel="noopener noreferrer" target="_blank">GameAnalytics Privacy Policy</a></p>
 
           <h3>5.8 Consent management</h3>

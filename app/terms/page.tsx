@@ -11,7 +11,7 @@ export default function TermsPage() {
       kicker={t('terms.kicker')}
       title={t('terms.title')}
       desc={t('terms.desc')}
-      effectiveDate="2026-12-22"
+      effectiveDate="2026-12-28"
     >
       <div className="legal-content">
         <section>
@@ -39,6 +39,7 @@ export default function TermsPage() {
         <section>
           <h2>4. Updates and changes to the games</h2>
           <p>We may modify, update, suspend, or discontinue any part of our games at any time, with or without notice, including gameplay systems, balance, content, cloud-save support, advertising behavior, or technical requirements.</p>
+          <p><strong>Test and pre-release versions.</strong> We sometimes offer early versions of a game through closed or open tests on Google Play or the App Store. Test versions are provided for evaluation only and may be incomplete, contain bugs, or change significantly before release. Progress, purchases or in-game items in a test version may be reset or removed. Taking part in a test is voluntary, and you can leave a test at any time through the store. Feedback you send us about a test version may be used to improve our games.</p>
         </section>
 
         <section>
