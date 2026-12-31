@@ -5,7 +5,7 @@ import Link from 'next/link'
 import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { useI18n, type TranslationKey } from '@/lib/i18n'
 import { EMAIL, LINKEDIN_URL, WEB3FORMS_ACCESS_KEY, WEB3FORMS_HCAPTCHA_SITEKEY } from '@/lib/site'
-import { GAMES } from '@/lib/games'
+import { VISIBLE_GAMES as GAMES } from '@/lib/games'
 import Reveal from '@/components/ui/Reveal'
 import { CheckIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 

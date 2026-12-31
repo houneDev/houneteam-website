@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useI18n, type TranslationKey } from '@/lib/i18n'
-import { GAMES, platformsOf } from '@/lib/games'
+import { VISIBLE_GAMES, platformsOf } from '@/lib/games'
 import { PLAY_DEV_URL } from '@/lib/site'
 import ContactCTA from '@/components/sections/ContactCTA'
 import StoreLinks from '@/components/ui/StoreLinks'
@@ -27,7 +27,7 @@ export default function GamesPage() {
       </header>
 
       <div className="max-w-[1240px] mx-auto px-6 py-16 md:py-24 flex flex-col gap-6">
-        {GAMES.map((g) => (
+        {VISIBLE_GAMES.map((g) => (
           <Reveal key={g.id}>
             <article id={g.id} className="card-white overflow-hidden">
               <div className="grid lg:grid-cols-[1.2fr_1fr]">
@@ -60,7 +60,7 @@ export default function GamesPage() {
                   {t(`game.${g.id}.desc` as TranslationKey)}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4">
-                  {g.status === 'soon' ? (
+                  {g.status === 'soon' && !g.googlePlayUrl && !g.appStoreUrl ? (
                     <Link href={`/contact/?topic=beta&game=${g.id}`} className="btn-ink">
                       {t('game.soon.cta')}
                     </Link>

@@ -1,6 +1,6 @@
 'use client'
 
-import type { Game } from '@/lib/games'
+import { type Game, isStoreLive } from '@/lib/games'
 import { useI18n } from '@/lib/i18n'
 import { AppleIcon, GooglePlayIcon } from './icons'
 
@@ -9,7 +9,13 @@ export default function StoreLinks({ game }: { game: Game }) {
   const { t } = useI18n()
   return (
     <div className="flex flex-wrap gap-2">
-      {game.googlePlayUrl && (
+      {game.googlePlayUrl && !isStoreLive(game, 'googlePlay') && (
+        <span className="btn-ink !bg-card-tint !text-card-muted cursor-default" aria-label={`${game.name}: Google Play, ${t('game.store.soon')}`}>
+          <GooglePlayIcon size={14} />
+          Google Play · {t('game.store.soon')}
+        </span>
+      )}
+      {isStoreLive(game, 'googlePlay') && (
         <a
           href={game.googlePlayUrl}
           target="_blank"
@@ -21,7 +27,13 @@ export default function StoreLinks({ game }: { game: Game }) {
           Google Play
         </a>
       )}
-      {game.appStoreUrl && (
+      {game.appStoreUrl && !isStoreLive(game, 'appStore') && (
+        <span className="btn-ink !bg-card-tint !text-card-muted cursor-default" aria-label={`${game.name}: App Store, ${t('game.store.soon')}`}>
+          <AppleIcon size={14} />
+          App Store · {t('game.store.soon')}
+        </span>
+      )}
+      {isStoreLive(game, 'appStore') && (
         <a
           href={game.appStoreUrl}
           target="_blank"

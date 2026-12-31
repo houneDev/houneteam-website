@@ -2,7 +2,7 @@
 // Hero, home showcase, /games page and metadata all read from here.
 // Texts live in lib/i18n.tsx under `game.<id>.*`.
 
-export type GameId = 'lumo' | 'snow' | 'jellyjam' | 'sortery' | 'arrownights' | 'justatire'
+export type GameId = 'lumo' | 'snow' | 'jellyjam' | 'sortery' | 'arrownights' | 'justatire' | 'harvestsorter'
 
 export type Shot = { w: number; h: number }
 
@@ -18,6 +18,11 @@ export type Game = {
   plannedPlatforms?: string
   googlePlayUrl?: string
   appStoreUrl?: string
+  /** Store buttons are clickable only when the store page is open; otherwise "Coming soon" is shown. Default true. */
+  googlePlayLive?: boolean
+  appStoreLive?: boolean
+  /** Prepared but not shown anywhere on the site yet */
+  hidden?: boolean
   creditsUrl?: string
   /** Phone screenshots, served from /game/shots/<id>/<n>.webp (n from 1), portrait */
   shots: Shot[]
@@ -83,10 +88,31 @@ export const GAMES: Game[] = [
     plannedPlatforms: 'Android',
     shots: portrait(960),
   },
+  {
+    id: 'harvestsorter',
+    name: 'Harvest Sorter',
+    icon: '/game/harvest-sorter-icon.png',
+    genreKey: 'genre.puzzle',
+    status: 'soon',
+    plannedPlatforms: 'iOS · Android',
+    // Turn each store on separately once its page opens (check the link first)
+    googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.houneteam.harvestsorter',
+    googlePlayLive: false,
+    appStoreUrl: 'https://apps.apple.com/app/id6853107238',
+    appStoreLive: false,
+    shots: portrait(960),
+  },
 ]
 
-export const LIVE_GAMES = GAMES.filter((g) => g.status === 'live')
-export const SOON_GAMES = GAMES.filter((g) => g.status === 'soon')
+/** Games shown on the site (prepared-but-hidden ones are left out everywhere) */
+export const VISIBLE_GAMES = GAMES.filter((g) => !g.hidden)
+export const LIVE_GAMES = VISIBLE_GAMES.filter((g) => g.status === 'live')
+export const SOON_GAMES = VISIBLE_GAMES.filter((g) => g.status === 'soon')
+
+export const isStoreLive = (game: Game, store: 'googlePlay' | 'appStore') =>
+  store === 'googlePlay'
+    ? Boolean(game.googlePlayUrl) && game.googlePlayLive !== false
+    : Boolean(game.appStoreUrl) && game.appStoreLive !== false
 
 export function platformsOf(game: Game): string {
   if (game.status === 'soon') return game.plannedPlatforms ?? ''
